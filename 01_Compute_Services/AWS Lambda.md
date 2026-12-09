@@ -327,3 +327,111 @@ Lambda can work with many AWS services. Here are common examples grouped by the 
 
 
 
+Other integrations include AWS IoT, CodePipeline, CloudFormation, SES, and more.
+
+A useful way to remember the categories:
+
+Storage events: S3
+
+HTTP/API events: API Gateway and Lambda Function URLs
+
+Messaging events: SNS and SQS
+
+Database events: DynamoDB Streams
+
+Time-based events: EventBridge Scheduler
+
+Workflow events: Step Functions
+
+Streaming events: Kinesis and Kafka integrations
+
+
+
+A Lambda function can have multiple triggers. Each invocation receives the event data associated with that particular invocation.
+
+
+
+###### **SNS vs SQS: How do they work with Lambda?**
+
+
+
+This is one of the most useful integrations to understand because real applications often need to notify multiple systems or process tasks asynchronously.
+
+
+
+**Amazon SNS: Publish and notify**
+
+
+
+SNS is a publish-subscribe messaging service.
+
+Imagine a customer places an order. Your application publishes an OrderPlaced message to an SNS topic.
+
+
+
+That topic can have multiple subscribers:
+
+* An email subscription sends an email.
+* A Lambda subscription starts order-related processing.
+* Another subscriber can notify an external system.
+
+SNS is useful when one published message needs to reach multiple subscribers.
+
+For Lambda integration, you subscribe the function to an SNS topic. When a message is published, SNS invokes the function asynchronously.
+
+
+
+**Amazon SQS: Queue and process**
+
+
+
+SQS is a message queue.
+
+Imagine an e-commerce application receiving 5,000 orders in a short period. Instead of processing every order immediately in the customer-facing request, the application can place order-processing messages in an SQS queue.
+
+Lambda polls the queue through an event source mapping, receives messages in batches, and processes them.
+
+
+
+###### **Can Lambda run manually, or does it always need a trigger?**
+
+
+
+This is a common misunderstanding.
+
+A Lambda function can be invoked manually. It does not require an automatic trigger to be tested or executed.
+
+You can invoke it through:
+
+The AWS Lambda Console using a test event.
+
+The AWS CLI using aws lambda invoke.
+
+An AWS SDK such as Boto3.
+
+A Lambda Function URL or another supported API integration.
+
+The difference is between how a function is invoked and what automatically invokes it in a production application.
+
+For example, while developing, you might manually send this test event:
+
+{
+
+&#x20; "name": "Developer"
+
+}
+
+Lambda invokes the handler with that JSON input. This lets you test the code without creating an S3 bucket event, SNS topic, or API Gateway integration.
+
+In production, an event source or application usually invokes the function when the relevant event occurs.
+
+
+
+###### **Creating a Lambda function: Console, CLI, and Boto3**
+
+
+
+
+
+
+
