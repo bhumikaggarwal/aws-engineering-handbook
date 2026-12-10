@@ -431,7 +431,105 @@ In production, an event source or application usually invokes the function when 
 
 
 
+Let's create a simple Python Lambda function that returns a greeting.
 
+
+
+**Method 1: AWS Management Console**
+
+The console is the easiest way to understand the initial setup.
+
+Sign in to the AWS Management Console.
+
+Open the AWS Lambda service.
+
+Choose Create function.
+
+Select Author from scratch.
+
+Enter a function name, such as hello-lambda.
+
+Choose a Python runtime available in the console.
+
+Select an architecture such as x86\_64.
+
+Create or select an execution role.
+
+Choose Create function.
+
+Lambda creates the function and provides a basic execution role. The basic role generally allows the function to write logs to CloudWatch Logs.
+
+Replace the sample code with:
+
+
+
+def lambda\_handler(event, context):
+
+&#x20;   return {
+
+&#x20;       "message": "Hello from AWS Lambda!"
+
+&#x20;   }
+
+
+
+Choose Deploy, create a test event, and choose Test.
+
+You have now created and invoked your first Lambda function.
+
+Remember: the execution role is important. If your function needs to access S3, DynamoDB, SNS, or another AWS service, you must grant the relevant permissions to that role.
+
+
+
+**Method 2: AWS CLI**
+
+You can also create and manage Lambda functions from the command line.
+
+Before creating a function, you need:
+
+A deployment ZIP containing your code.
+
+An IAM execution role ARN that Lambda can assume.
+
+The required permissions for that role.
+
+For a simple example, create a file named lambda\_function.py:
+
+def lambda\_handler(event, context):
+
+&#x20;   return {
+
+&#x20;       "message": "Hello from AWS Lambda CLI!"
+
+&#x20;   }
+
+Package it:
+
+zip function.zip lambda\_function.py
+
+Then create the function:
+
+aws lambda create-function \\
+
+&#x20;   --function-name hello-lambda-cli \\
+
+&#x20;   --runtime python3.14 \\
+
+&#x20;   --role arn:aws:iam::ACCOUNT\_ID:role/LambdaExecutionRole \\
+
+&#x20;   --handler lambda\_function.lambda\_handler \\
+
+&#x20;   --zip-file fileb://function.zip \\
+
+&#x20;   --region ap-south-1
+
+Replace ACCOUNT\_ID and the role name with values from your AWS account. Use a runtime supported in your target AWS Region.
+
+The CLI command creates the Lambda resource and uploads the deployment package. The IAM role must already exist and trust the Lambda service.
+
+
+
+**Method 3: Python Boto3**
 
 
 
